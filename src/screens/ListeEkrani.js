@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { bulletOyunculariniGetir } from '../api';
 import OyuncuSatiri from '../components/OyuncuSatiri';
 
@@ -8,6 +16,7 @@ export default function ListeEkrani() {
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null);
   const [arama, setArama] = useState('');
+  const [sonAramalar, setSonAramalar] = useState([]);
 
   useEffect(() => {
     bulletOyunculariniGetir()
@@ -15,6 +24,17 @@ export default function ListeEkrani() {
       .catch((e) => setHata(e.message))
       .finally(() => setYukleniyor(false));
   }, []);
+
+  function aramayiKaydet() {
+    const kelime = arama.trim();
+    if (kelime === '') return;
+    setSonAramalar((onceki) => {
+      const digerleri = onceki.filter(
+        (eski) => eski.toLowerCase() !== kelime.toLowerCase()
+      );
+      return [kelime, ...digerleri].slice(0, 5);
+    });
+  }
 
   const filtrelenmis = oyuncular.filter((oyuncu) =>
     oyuncu.username.toLowerCase().includes(arama.trim().toLowerCase())
@@ -47,7 +67,20 @@ export default function ListeEkrani() {
         onChangeText={setArama}
         autoCapitalize="none"
         autoCorrect={false}
+        returnKeyType="search"
+        onSubmitEditing={aramayiKaydet}
       />
+      <View style={styles.cipler}>
+        {sonAramalar.map((kelime) => (
+          <TouchableOpacity
+            key={kelime}
+            style={styles.cip}
+            onPress={() => setArama(kelime)}
+          >
+            <Text style={styles.cipYazi}>🕘 {kelime}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
       <FlatList
         data={filtrelenmis}
         keyExtractor={(oyuncu) => String(oyuncu.player_id)}
@@ -94,6 +127,24 @@ const styles = StyleSheet.create({
     borderColor: '#cbd5e1',
     borderRadius: 8,
     fontSize: 16,
+  },
+  cipler: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingHorizontal: 12,
+    marginBottom: 8,
+  },
+  cip: {
+    backgroundColor: '#e2e8f0',
+    borderRadius: 16,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    marginRight: 6,
+    marginBottom: 6,
+  },
+  cipYazi: {
+    fontSize: 13,
+    color: '#334155',
   },
   bos: {
     textAlign: 'center',
