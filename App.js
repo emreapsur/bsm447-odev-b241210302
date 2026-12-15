@@ -75,7 +75,7 @@ export default function App() {
         <Stack.Screen
           name="Cekmece"
           component={Cekmece}
-          options={{ headerShown: false }}
+          options={{ headerShown: false, title: 'Geri' }}
         />
         <Stack.Screen name="Detay" component={DetayEkrani} />
       </Stack.Navigator>

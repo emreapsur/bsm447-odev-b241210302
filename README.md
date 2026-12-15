@@ -16,9 +16,9 @@ Navigasyon: React Navigation — Bottom Tab (Liste, Kaydedilenler) + Stack (Deta
 
 ## Ekran Görüntüleri
 
-| Liste | Hamburger menü | Kaydedilenler |
-|---|---|---|
-| <img src="screenshots/liste.jpg" width="250"> | <img src="screenshots/menu.jpg" width="250"> | <img src="screenshots/kaydedilenler.jpg" width="250"> |
+| Liste | Detay | Kaydedilenler | Hamburger menü |
+|---|---|---|---|
+| <img src="screenshots/liste.jpg" width="200"> | <img src="screenshots/detay.jpg" width="200"> | <img src="screenshots/kaydedilenler.jpg" width="200"> | <img src="screenshots/menu.jpg" width="200"> |
 
 ## Bağlantılar
 
