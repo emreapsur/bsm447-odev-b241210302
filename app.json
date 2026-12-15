@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "bsm447-odev-B241210302",
-    "slug": "bsm447-odev-B241210302",
+    "name": "Satranç Bullet",
+    "slug": "satranc-bullet",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,15 +10,19 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.emreapsur.satrancbullet",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#14532d",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-status-bar",
+      "expo-font"
+    ]
   }
 }
