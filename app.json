@@ -23,6 +23,12 @@
     "plugins": [
       "expo-status-bar",
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "222cc1d2-6a9f-45ad-a868-aa30522b7a14"
+      }
+    },
+    "owner": "apsur"
   }
 }
