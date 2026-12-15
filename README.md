@@ -23,7 +23,7 @@ Navigasyon: React Navigation — Bottom Tab (Liste, Kaydedilenler) + Stack (Deta
 ## Bağlantılar
 
 - **APK:** https://expo.dev/artifacts/eas/YmQ55oowFql-6QVxOKEDvvvFxrELUIWY8qxjpbftxY4.apk
-- **Ekran kaydı (≤ 1 dk):** (buraya video bağlantısı eklenecek)
+- **Ekran kaydı (≤ 1 dk):** https://youtube.com/shorts/rMQxDGvFCug
 
 ## Çalıştırma
 
