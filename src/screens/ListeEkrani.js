@@ -10,8 +10,9 @@ import {
 } from 'react-native';
 import { bulletOyunculariniGetir } from '../api';
 import OyuncuSatiri from '../components/OyuncuSatiri';
+import { sonAramalariOku, sonAramalariYaz } from '../storage';
 
-export default function ListeEkrani() {
+export default function ListeEkrani({ navigation }) {
   const [oyuncular, setOyuncular] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null);
@@ -23,17 +24,18 @@ export default function ListeEkrani() {
       .then((liste) => setOyuncular(liste))
       .catch((e) => setHata(e.message))
       .finally(() => setYukleniyor(false));
+    sonAramalariOku().then((liste) => setSonAramalar(liste));
   }, []);
 
   function aramayiKaydet() {
     const kelime = arama.trim();
     if (kelime === '') return;
-    setSonAramalar((onceki) => {
-      const digerleri = onceki.filter(
-        (eski) => eski.toLowerCase() !== kelime.toLowerCase()
-      );
-      return [kelime, ...digerleri].slice(0, 5);
-    });
+    const digerleri = sonAramalar.filter(
+      (eski) => eski.toLowerCase() !== kelime.toLowerCase()
+    );
+    const yeniListe = [kelime, ...digerleri].slice(0, 5);
+    setSonAramalar(yeniListe);
+    sonAramalariYaz(yeniListe);
   }
 
   const filtrelenmis = oyuncular.filter((oyuncu) =>
@@ -59,7 +61,6 @@ export default function ListeEkrani() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.baslik}>Bullet Liderleri ⚡</Text>
       <TextInput
         style={styles.aramaKutusu}
         placeholder="Oyuncu ara..."
@@ -90,6 +91,7 @@ export default function ListeEkrani() {
             kullaniciAdi={item.username}
             puan={item.score}
             avatar={item.avatar}
+            onPress={() => navigation.navigate('Detay', { oyuncu: item })}
           />
         )}
         ListEmptyComponent={
@@ -103,18 +105,13 @@ export default function ListeEkrani() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: 50,
+    paddingTop: 12,
+    backgroundColor: '#fff',
   },
   orta: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  baslik: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    paddingHorizontal: 12,
-    paddingBottom: 8,
   },
   hata: {
     color: '#dc2626',

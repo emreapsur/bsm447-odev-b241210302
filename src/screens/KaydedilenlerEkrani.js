@@ -1,9 +1,34 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useCallback, useState } from 'react';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import OyuncuSatiri from '../components/OyuncuSatiri';
+import { kaydedilenleriOku } from '../storage';
 
-export default function KaydedilenlerEkrani() {
+export default function KaydedilenlerEkrani({ navigation }) {
+  const [kayitlar, setKayitlar] = useState([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      kaydedilenleriOku().then((liste) => setKayitlar(liste));
+    }, [])
+  );
+
   return (
     <View style={styles.container}>
-      <Text style={styles.baslik}>Kaydedilenler ⭐</Text>
+      <FlatList
+        data={kayitlar}
+        keyExtractor={(oyuncu) => String(oyuncu.player_id)}
+        renderItem={({ item }) => (
+          <OyuncuSatiri
+            sira={item.rank}
+            kullaniciAdi={item.username}
+            puan={item.score}
+            avatar={item.avatar}
+            onPress={() => navigation.navigate('Detay', { oyuncu: item })}
+          />
+        )}
+        ListEmptyComponent={<Text style={styles.bos}>Henüz kayıt yok</Text>}
+      />
     </View>
   );
 }
@@ -11,11 +36,12 @@ export default function KaydedilenlerEkrani() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#fff',
   },
-  baslik: {
-    fontSize: 24,
-    fontWeight: 'bold',
+  bos: {
+    textAlign: 'center',
+    marginTop: 40,
+    fontSize: 16,
+    color: '#64748b',
   },
 });

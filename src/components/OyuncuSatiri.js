@@ -1,13 +1,13 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, TouchableOpacity } from 'react-native';
 
-export default function OyuncuSatiri({ sira, kullaniciAdi, puan, avatar }) {
+export default function OyuncuSatiri({ sira, kullaniciAdi, puan, avatar, onPress }) {
   return (
-    <View style={styles.satir}>
+    <TouchableOpacity style={styles.satir} onPress={onPress}>
       <Text style={styles.sira}>#{sira}</Text>
       <Image source={{ uri: avatar }} style={styles.avatar} />
       <Text style={styles.isim}>{kullaniciAdi}</Text>
       <Text style={styles.puan}>{puan}</Text>
-    </View>
+    </TouchableOpacity>
   );
 }
 
@@ -18,6 +18,7 @@ const styles = StyleSheet.create({
     padding: 12,
     borderBottomWidth: 1,
     borderBottomColor: '#e2e8f0',
+    backgroundColor: '#fff',
   },
   sira: {
     width: 40,
