@@ -91,7 +91,10 @@ export default function ListeEkrani({ navigation }) {
             kullaniciAdi={item.username}
             puan={item.score}
             avatar={item.avatar}
-            onPress={() => navigation.navigate('Detay', { oyuncu: item })}
+            onPress={() => {
+              aramayiKaydet();
+              navigation.navigate('Detay', { oyuncu: item });
+            }}
           />
         )}
         ListEmptyComponent={

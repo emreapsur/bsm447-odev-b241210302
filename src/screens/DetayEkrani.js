@@ -18,7 +18,7 @@ export default function DetayEkrani({ route, navigation }) {
   useEffect(() => {
     navigation.setOptions({ title: oyuncu.username });
     kayitliMi(oyuncu.player_id).then((sonuc) => setKayitli(sonuc));
-  }, []);
+  }, [oyuncu, navigation]);
 
   async function kaydetVeyaCikar() {
     if (kayitli) {
@@ -66,7 +66,9 @@ export default function DetayEkrani({ route, navigation }) {
 
       <TouchableOpacity
         style={[styles.dugme, { backgroundColor: '#2563eb' }]}
-        onPress={() => Linking.openURL(oyuncu.url)}
+        onPress={() => {
+          if (oyuncu.url) Linking.openURL(oyuncu.url);
+        }}
       >
         <Text style={styles.dugmeYazi}>Profili aç</Text>
       </TouchableOpacity>

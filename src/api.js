@@ -14,6 +14,7 @@ export async function bulletOyunculariniGetir() {
 export function bayrakEmojisi(ulkeAdresi) {
   if (!ulkeAdresi) return '🏳️';
   const kod = ulkeAdresi.slice(-2).toUpperCase();
+  if (kod === 'XX' || !/^[A-Z]{2}$/.test(kod)) return '🏳️';
   return String.fromCodePoint(
     ...[...kod].map((harf) => 0x1f1e6 + harf.charCodeAt(0) - 65)
   );

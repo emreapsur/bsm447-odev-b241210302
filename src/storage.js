@@ -9,6 +9,7 @@ export async function kaydedilenleriOku() {
 
 export async function kaydet(oyuncu) {
   const liste = await kaydedilenleriOku();
+  if (liste.some((o) => o.player_id === oyuncu.player_id)) return;
   const yeniListe = [...liste, oyuncu];
   await AsyncStorage.setItem(ANAHTAR, JSON.stringify(yeniListe));
 }
